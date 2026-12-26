@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sm-engineering",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./client/dist",
+    // Lets inner pages such as /projects open directly or be refreshed.
+    "not_found_handling": "single-page-application"
+  }
+}
