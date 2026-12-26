@@ -4,7 +4,6 @@ import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
 import { HiOutlineDocumentText } from 'react-icons/hi'
 import { api } from '../api/client'
-import SectionHeading from '../components/SectionHeading'
 
 const API_BASE = import.meta.env.VITE_API_URL || ''
 
@@ -14,7 +13,7 @@ export default function Blog() {
 
   useEffect(() => {
     api.get('/blog')
-      .then(setPosts)
+      .then((data) => setPosts(Array.isArray(data) ? data : []))
       .catch(() => setPosts([]))
       .finally(() => setLoading(false))
   }, [])
@@ -28,8 +27,8 @@ export default function Blog() {
   return (
     <>
       <Helmet>
-        <title>Blog | SM Engineering & Construction</title>
-        <meta name="description" content="Articles and updates from SM Engineering & Construction on construction, planning, and design." />
+        <title>Blog | SM Design Engineering</title>
+        <meta name="description" content="Articles and updates from SM Design Engineering on building design, planning and estimation." />
       </Helmet>
 
       <section className="py-24 page-hero relative">
@@ -47,7 +46,7 @@ export default function Blog() {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-6xl font-bold text-white mb-4"
           >
-            Blog
+            Blog / Articles
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -77,7 +76,7 @@ export default function Blog() {
               <div className="w-20 h-20 rounded-2xl bg-brand-green/10 flex items-center justify-center mx-auto mb-4">
                 <HiOutlineDocumentText className="text-5xl text-brand-green-accent/50" />
               </div>
-              <p className="text-gray-400">No blog posts yet. Check back soon.</p>
+              <p className="text-gray-400">Articles will be published here soon.</p>
             </motion.div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

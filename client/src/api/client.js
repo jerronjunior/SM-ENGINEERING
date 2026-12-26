@@ -1,7 +1,7 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || ''
+import { API_BASE } from '../config/constants'
 
 async function request(path, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${API_BASE}${path}`, {
     headers: {
       'Content-Type': 'application/json',
       ...(options.headers || {}),
@@ -22,6 +22,9 @@ async function request(path, options = {}) {
 }
 
 export const api = {
+  get(path) {
+    return request(path)
+  },
   post(path, data) {
     return request(path, {
       method: 'POST',

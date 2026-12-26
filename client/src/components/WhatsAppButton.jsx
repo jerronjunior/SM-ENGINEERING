@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
 import { FaWhatsapp } from 'react-icons/fa'
-import { COMPANY } from '../config/constants'
+import { whatsappLink } from '../config/constants'
 
-const whatsappUrl = `https://wa.me/${COMPANY.whatsapp}`
+const whatsappUrl = whatsappLink()
 
 export default function WhatsAppButton() {
   return (

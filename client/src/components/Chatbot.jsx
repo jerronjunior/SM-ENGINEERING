@@ -1,12 +1,13 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiChatAlt2, HiX } from 'react-icons/hi'
+import { COMPANY } from '../config/constants'
 import { api } from '../api/client'
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: "Hi! I'm here to help with SM Engineering & Construction. Ask about our services, free quotations, or contact details." },
+    { role: 'assistant', content: "Hi! I'm here to help with SM Design Engineering. Ask about our services, quotations, or contact details." },
   ])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -25,9 +26,10 @@ export default function Chatbot() {
     try {
       const history = messages.map(m => ({ role: m.role, content: m.content }))
       const { reply } = await api.post('/chat', { message: text, history })
+      if (!reply) throw new Error('Empty reply')
       setMessages(prev => [...prev, { role: 'assistant', content: reply }])
     } catch {
-      setMessages(prev => [...prev, { role: 'assistant', content: "Sorry, I couldn't respond. Please call +94 774 222 353 or email smengconstruction@gmail.com for assistance." }])
+      setMessages(prev => [...prev, { role: 'assistant', content: `Sorry, I couldn't respond. Please WhatsApp ${COMPANY.whatsappDisplay}, call ${COMPANY.phone} or email ${COMPANY.email} for assistance.` }])
     } finally {
       setLoading(false)
     }
@@ -61,7 +63,7 @@ export default function Chatbot() {
               <div className="w-8 h-8 rounded-full bg-brand-green flex items-center justify-center">
                 <HiChatAlt2 className="text-white" size={18} />
               </div>
-              <span className="font-semibold text-white">SM Engineering Assistant</span>
+              <span className="font-semibold text-white">SM Design Assistant</span>
             </div>
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
               {messages.map((m, i) => (

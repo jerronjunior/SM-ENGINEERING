@@ -6,8 +6,8 @@ export default function CookiePolicy() {
   return (
     <>
       <Helmet>
-        <title>Cookie Policy | SM Engineering & Construction</title>
-        <meta name="description" content="Cookie Policy for SM Engineering & Construction website." />
+        <title>Cookie Policy | SM Design Engineering</title>
+        <meta name="description" content="Cookie Policy for SM Design Engineering website." />
       </Helmet>
       <section className="py-24">
         <div className="container mx-auto px-4 max-w-3xl">

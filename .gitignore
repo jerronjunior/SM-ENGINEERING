@@ -6,3 +6,6 @@ dist/
 server/uploads/
 client/.env
 server/.env
+.env.local
+*-debug.log
+.firebase/

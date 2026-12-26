@@ -1,38 +1,31 @@
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { HiOutlineClipboardList, HiOutlineCurrencyDollar, HiOutlineOfficeBuilding, HiOutlineShieldCheck } from 'react-icons/hi'
-import { COMPANY } from '../config/constants'
+import { HiOutlineCheckCircle } from 'react-icons/hi'
+import { COMPANY, whatsappLink } from '../config/constants'
+import { SERVICES } from '../data/services'
+import { latestProjects } from '../data/projects'
+import { useProjects } from '../components/ProjectsProvider'
+import Seo from '../components/Seo'
 import SectionHeading from '../components/SectionHeading'
-import AnimatedCounter from '../components/AnimatedCounter'
+import ProjectCard from '../components/ProjectCard'
+import ContactInfo from '../components/ContactInfo'
+import ContactForm from '../components/ContactForm'
 
-const slides = [
-  '/slide-1.jpg',
-  '/slide-2.jpg',
-  '/slide-3.jpg',
-  '/slide-4.jpg',
-  '/slide-5.jpg',
-  '/slide-6.jpg',
-  '/slide-7.jpg',
-  '/slide-8.jpg',
-  '/slide-9.jpg',
-]
-
-const services = [
-  { icon: HiOutlineClipboardList, title: 'House Planning & Design', to: '/services#planning' },
-  { icon: HiOutlineCurrencyDollar, title: 'Cost Estimation', to: '/services#estimation' },
-  { icon: HiOutlineOfficeBuilding, title: 'Structural & Approval Drawings', to: '/services' },
-]
+const slides = Array.from({ length: 9 }, (_, i) => `/slide-${i + 1}.jpg`)
 
 const whyUs = [
-  { icon: HiOutlineShieldCheck, title: '1 Year Warranty', desc: 'All projects come with our warranty for your peace of mind.' },
-  { title: 'Free Quotations', desc: 'Request a free quote with no obligation.' },
-  { title: 'Qualified Engineer', desc: COMPANY.qualification },
-  { title: 'Residential & Commercial', desc: COMPANY.projectTypes.join(' and ') + ' projects.' },
+  'Client-Focused Design Approach',
+  'Creative and Practical Design Solutions',
+  'Attention to Detail',
+  'Professional Project Presentation',
+  'Clear Communication',
+  'Services for Clients Across Sri Lanka',
 ]
 
 export default function Home() {
+  const { projects } = useProjects()
+  const recentProjects = latestProjects(projects)
   const [current, setCurrent] = useState(0)
 
   useEffect(() => {
@@ -44,13 +37,10 @@ export default function Home() {
 
   return (
     <>
-      <Helmet>
-        <title>SM Engineering & Construction | House Planning, Design & Cost Estimation</title>
-        <meta name="description" content="SM Engineering & Construction - House Planning, Design, Cost Estimation. Residential & Commercial. Free quotations. 1 Year warranty. Passara, Sri Lanka." />
-      </Helmet>
+      <Seo description="Professional building design, architectural planning, 2D drawings, 3D visualization, interior and exterior design and cost estimation for clients across Sri Lanka." />
 
       {/* ── HERO ── */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden page-hero">
+      <section className="relative min-h-[90vh] py-16 flex items-center justify-center overflow-hidden page-hero">
 
         {/* Slideshow background */}
         <div className="absolute inset-0 z-0">
@@ -77,48 +67,22 @@ export default function Home() {
 
         {/* Hero content */}
         <div className="container mx-auto px-4 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="flex justify-center mb-8"
-          >
-            <img src="/logo.png" alt="SM Engineering Logo" className="h-32 w-auto drop-shadow-[0_0_30px_rgba(34,197,94,0.2)]" />
-          </motion.div>
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-block text-brand-green-accent text-sm font-semibold uppercase tracking-[0.25em] mb-6"
-          >
-            Engineering & Construction
-          </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 tracking-tight"
-          >
-            SM <span className="text-brand-green-accent drop-shadow-[0_0_30px_rgba(34,197,94,0.3)]">ENGINEERING</span>
-            <br />
-            <span className="text-2xl md:text-4xl lg:text-5xl text-gray-300 font-semibold">& CONSTRUCTION</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10"
-          >
-            House Planning • Design • Cost Estimation • Structural Drawings
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="flex flex-wrap justify-center gap-4"
-          >
-            <Link to="/contact" className="btn-primary">Get Free Quotation</Link>
-            <Link to="/services" className="btn-secondary">Our Services</Link>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <img src="/logo.webp" alt="" width="810" height="625" className="w-44 md:w-52 h-auto mx-auto mb-8 rounded-2xl bg-white" />
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 tracking-tight">
+              SM DESIGN <span className="text-brand-green-accent">ENGINEERING</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-white font-semibold mb-3">Professional Design & Engineering Services</p>
+            <p className="text-lg text-gray-200 mb-4">Transforming Ideas into Thoughtful Designs.</p>
+            <p className="text-gray-300 max-w-2xl mx-auto mb-4">
+              We provide professional building design, architectural planning, 2D drawings, 3D visualization, interior and exterior design, cost estimation and related engineering services.
+            </p>
+            <p className="text-brand-green-accent font-semibold mb-10">{COMPANY.tagline}</p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link to="/services" className="btn-primary">Explore Our Services</Link>
+              <Link to="/projects" className="btn-secondary">View Our Projects</Link>
+              <Link to="/contact" className="btn-secondary">Contact Us</Link>
+            </div>
           </motion.div>
 
           {/* Dot indicators */}
@@ -139,140 +103,79 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── WHO WE ARE ── */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-blue/30 via-transparent to-transparent" />
-        <div className="container mx-auto px-4 relative z-10">
-          <SectionHeading title="Who We Are" subtitle="Professional engineering and construction services for house owners and companies." />
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <div className="p-8 md:p-10 rounded-2xl bg-brand-blue/60 border border-brand-green/20 backdrop-blur-sm shadow-card">
-              <p className="text-lg text-gray-300 mb-4 leading-relaxed">
-                <strong className="text-white">SM Engineering & Construction</strong> offers house planning, design, cost estimation, structural drawings, approval drawings, and material details. We serve residential and commercial clients with free quotations and a 1-year warranty on projects.
-              </p>
-              <p className="text-gray-400">Based in Passara, Sri Lanka. Founded {COMPANY.founded}.</p>
+      <section className="py-20">
+        <div className="container mx-auto px-4">
+          <SectionHeading title="Welcome to SM Design Engineering" />
+          <div className="max-w-3xl mx-auto text-center text-lg text-gray-300 leading-relaxed space-y-4">
+            <p>SM Design Engineering is a design-focused service provider dedicated to delivering practical, creative and professional building design solutions.</p>
+            <p>We specialize in house planning, architectural drawings, 2D floor plans, 3D visualization, interior and exterior design, cost estimation and related engineering drafting services.</p>
+            <p>Our aim is to understand each client's requirements and provide well-organized design solutions with attention to quality, functionality and detail.</p>
+            <p className="text-brand-green-accent font-semibold">Your Vision. Our Design.</p>
+            <p><Link to="/about" className="text-white underline underline-offset-4 hover:text-brand-green-accent">About our company</Link></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-brand-blue/40">
+        <div className="container mx-auto px-4">
+          <SectionHeading title="Our Services" />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SERVICES.map(({ id, icon: Icon, title, homeTitle, summary }) => (
+              <Link key={id} to={`/services#${id}`} className="p-6 section-card">
+                <Icon className="text-brand-green-accent text-3xl mb-4" aria-hidden="true" />
+                <h3 className="text-lg font-semibold text-white mb-1">{homeTitle || title}</h3>
+                <p className="text-gray-400 text-sm">{summary}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {recentProjects.length > 0 && (
+        <section className="py-20">
+          <div className="container mx-auto px-4">
+            <SectionHeading title="Latest Projects" />
+            <div className="flex flex-wrap justify-center gap-6">
+              {recentProjects.map((p) => (
+                <div key={p.slug} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(25%-1.125rem)] xl:min-w-72">
+                  <ProjectCard project={p} />
+                </div>
+              ))}
             </div>
-          </motion.div>
-        </div>
-      </section>
+            <div className="text-center mt-10">
+              <Link to="/projects" className="text-brand-green-accent font-medium hover:underline underline-offset-4">View all projects</Link>
+            </div>
+          </div>
+        </section>
+      )}
 
-      {/* ── SERVICES ── */}
-      <section className="py-24 bg-brand-blue/30">
+      <section className="py-20 bg-brand-blue/40">
         <div className="container mx-auto px-4">
-          <SectionHeading title="Our Services" subtitle="From planning to execution, we support your project at every step." />
-          <div className="grid md:grid-cols-3 gap-8">
-            {services.map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Link to={item.to} className="block p-8 rounded-2xl section-card group">
-                  <div className="w-14 h-14 rounded-xl bg-brand-green/20 flex items-center justify-center mb-5 group-hover:bg-brand-green/30 group-hover:scale-110 transition-all duration-300">
-                    <item.icon className="text-brand-green-accent text-2xl" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                  <span className="text-brand-green-accent text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">Learn more →</span>
-                </Link>
-              </motion.div>
+          <SectionHeading title="Why Choose SM Design Engineering?" subtitle="We aim to make every project a smooth and well-organized experience for our clients." />
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 max-w-5xl mx-auto">
+            {whyUs.map((item) => (
+              <li key={item} className="flex items-start gap-3 text-white font-medium">
+                <HiOutlineCheckCircle className="text-brand-green-accent text-2xl shrink-0" aria-hidden="true" />{item}
+              </li>
             ))}
-          </div>
-          <div className="text-center mt-12">
-            <Link to="/services" className="text-brand-green-accent font-medium hover:underline underline-offset-4">View all services</Link>
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* ── WHY CHOOSE US ── */}
-      <section className="py-24">
-        <div className="container mx-auto px-4">
-          <SectionHeading title="Why Choose Us" subtitle="Quality, transparency, and support you can trust." />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {whyUs.map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="p-6 rounded-2xl section-card group"
-              >
-                {item.icon && (
-                  <div className="w-12 h-12 rounded-lg bg-brand-green/20 flex items-center justify-center mb-4 group-hover:bg-brand-green/30 transition-colors">
-                    <item.icon className="text-brand-green-accent text-xl" />
-                  </div>
-                )}
-                <h3 className="text-lg font-semibold text-white mb-2">{item.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
-              </motion.div>
-            ))}
+      <section className="py-20">
+        <div className="container mx-auto px-4 grid lg:grid-cols-[2fr_3fr] gap-12 items-start">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Have a Project in Mind?</h2>
+            <p className="text-xl text-gray-200 mb-4">Let us help you bring your ideas to life.</p>
+            <p className="text-gray-400 mb-4">Whether you are planning a new home, renovating an existing building or looking for professional design services, we are ready to discuss your requirements.</p>
+            <p className="text-white font-semibold mb-8">Contact SM Design Engineering Today.</p>
+            <div className="flex flex-wrap gap-4 mb-10">
+              <Link to="/request-a-quote" className="btn-primary">Get a Quote</Link>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-secondary">WhatsApp Us</a>
+            </div>
+            <ContactInfo />
           </div>
-        </div>
-      </section>
-
-      {/* ── STATS ── */}
-      <section className="py-24 bg-brand-blue/30">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { value: <><AnimatedCounter end={100} suffix="+" /></>, label: 'Projects Delivered' },
-              { value: <><AnimatedCounter end={1} suffix=" Year" /></>, label: 'Warranty' },
-              { value: 'Free', label: 'Quotations' },
-            ].map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="p-8 rounded-2xl section-card text-center"
-              >
-                <p className="text-4xl md:text-5xl font-bold text-brand-green-accent mb-2">{stat.value}</p>
-                <p className="text-gray-400 font-medium">{stat.label}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-green/15 via-brand-green/5 to-brand-green/15" />
-        <div className="absolute inset-0 border-y border-brand-green/20" />
-        <div className="container mx-auto px-4 relative z-10 text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-2xl md:text-4xl font-bold text-white mb-4"
-          >
-            Ready to Start Your Project?
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-gray-400 mb-10 max-w-xl mx-auto text-lg"
-          >
-            Get a free quotation today. No obligation.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-wrap justify-center gap-4"
-          >
-            <Link to="/contact" className="btn-primary">Contact Us</Link>
-            <a href={`https://wa.me/${COMPANY.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-              WhatsApp
-            </a>
-          </motion.div>
+          <ContactForm />
         </div>
       </section>
     </>

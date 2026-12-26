@@ -14,7 +14,7 @@ export default function BlogPost() {
   useEffect(() => {
     if (!slug) return
     api.get(`/blog/slug/${slug}`)
-      .then(setPost)
+      .then((data) => setPost(data?.title ? data : null))
       .catch(() => setPost(null))
       .finally(() => setLoading(false))
   }, [slug])
@@ -45,7 +45,7 @@ export default function BlogPost() {
   return (
     <>
       <Helmet>
-        <title>{post.title} | SM Engineering & Construction</title>
+        <title>{post.title} | SM Design Engineering</title>
         <meta name="description" content={post.excerpt || post.title} />
       </Helmet>
 

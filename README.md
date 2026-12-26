@@ -1,182 +1,75 @@
-# SM Engineering & Construction – Website
+# SM Design Engineering – Website
 
-Modern responsive company website for **SM Engineering & Construction** (House Planning, Design, Cost Estimation, Structural & Approval Drawings). Built with React (Vite), Node.js/Express, and Firebase.
+Business website for **SM Design Engineering** (building design, 2D drawings, 3D visualization, interior and exterior design, estimation, structural drafting; all Sri Lanka).
 
-## Tech Stack
+React 18, Vite, React Router, Tailwind CSS and Framer Motion. It builds to static files and is set up for Vercel. Projects are managed in Firebase; there is no other backend.
 
-- **Frontend:** React 18, Vite, React Router, Tailwind CSS, Framer Motion, React Icons, React Helmet Async
-- **Backend:** Node.js, Express
-- **Database:** Firebase (Firestore)
-- **Chat:** AI Chatbot (OpenAI API optional)
-- **Deployment:** Ready for Vercel/Netlify (frontend) + Node host (backend)
-
-## Project Structure
-
-```
-├── client/                 # React (Vite) frontend
-│   ├── public/
-│   ├── src/
-│   │   ├── api/            # API client
-│   │   ├── components/     # Layout, Navbar, Footer, WhatsApp, Chatbot, etc.
-│   │   ├── config/        # Constants (company info)
-│   │   ├── pages/         # Home, About, Services, Projects, Blog, Contact
-│   │   │   ├── admin/    # Admin login & dashboard
-│   │   │   └── legal/    # Privacy, Terms, Cookie policy
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css
-│   ├── index.html
-│   ├── package.json
-│   ├── tailwind.config.js
-│   └── vite.config.js
-├── server/                 # Express backend
-│   ├── config/
-│   │   └── firebase.js    # Firebase Admin init
-│   ├── routes/
-│   │   ├── contact.js     # Contact form → Firestore
-│   │   ├── projects.js    # Projects CRUD + image upload
-│   │   ├── blog.js        # Blog CRUD + image upload
-│   │   ├── admin.js       # Login, contacts list, mark read
-│   │   ├── chat.js        # AI chatbot (OpenAI)
-│   │   └── content.js     # Website content (optional)
-│   ├── uploads/           # Project & blog images (created at runtime)
-│   ├── index.js
-│   ├── package.json
-│   └── .env.example
-├── package.json            # Root scripts (concurrently)
-└── README.md
-```
-
-## Firebase (Firestore) Setup
-
-- Create Firestore and run the app once; indexes can be created automatically when you first query, or add a composite index on `projects` for `createdAt` (desc) and on `blog` for `createdAt` (desc) if prompted by the Firebase console.
-
-## Firestore Collections
-
-- **contacts** – Contact form submissions: `name`, `email`, `phone`, `subject`, `message`, `read`, `createdAt`
-- **projects** – Projects: `title`, `description`, `type`, `status`, `beforeAfter`, `images[]`, `createdAt`
-- **blog** – Blog posts: `title`, `excerpt`, `content`, `slug`, `image`, `createdAt`
-- **websiteContent** (optional) – Key-value content for admin-editable text
-
-## API Routes
-
-| Method | Route | Description |
-|--------|--------|-------------|
-| POST | `/api/contact` | Submit contact form |
-| GET | `/api/projects` | List projects (public) |
-| GET | `/api/projects/:id` | Get one project |
-| POST | `/api/projects` | Create project (admin, multipart images) |
-| PUT | `/api/projects/:id` | Update project (admin) |
-| DELETE | `/api/projects/:id` | Delete project (admin) |
-| GET | `/api/blog` | List blog posts |
-| GET | `/api/blog/slug/:slug` | Get post by slug |
-| POST | `/api/blog` | Create post (admin, multipart image) |
-| PUT | `/api/blog/:id` | Update post (admin) |
-| DELETE | `/api/blog/:id` | Delete post (admin) |
-| POST | `/api/admin/login` | Admin login (email/password) |
-| GET | `/api/admin/contacts` | List contact messages (admin) |
-| PATCH | `/api/admin/contacts/:id/read` | Mark message read (admin) |
-| POST | `/api/chat` | AI chat message (optional OpenAI) |
-| GET/PUT | `/api/content/:key` | Get/update website content (admin for PUT) |
-
-## How to Run
-
-### 1. Install dependencies
+## Run and build
 
 ```bash
-npm run install:all
-```
-
-Or manually:
-
-```bash
+cd client
 npm install
-cd client && npm install
-cd ../server && npm install
+npm run dev       # http://localhost:5173
+npm run build     # output in client/dist
 ```
 
-### 2. Firebase setup
+## Where to edit content
 
-1. Create a project at [Firebase Console](https://console.firebase.google.com).
-2. Enable **Firestore Database**.
-3. Go to **Project settings → Service accounts** and **Generate new private key**. You will get a JSON file.
-4. In the project root, create `server/.env` (copy from `server/.env.example`). Set:
-   - `FIREBASE_PROJECT_ID` – from the JSON
-   - `FIREBASE_CLIENT_EMAIL` – from the JSON
-   - `FIREBASE_PRIVATE_KEY` – the full private key string from the JSON (keep the `\n` for newlines or paste the key with real newlines inside quotes)
-5. Set admin credentials:
-   - `ADMIN_EMAIL` – e.g. `admin@smengconstruction.com`
-   - `ADMIN_PASSWORD` – secure password for dashboard login
-6. (Optional) For AI chatbot: set `OPENAI_API_KEY` in `server/.env`.
+| To change | Edit |
+|---|---|
+| Phone, WhatsApp, email, social media links | `client/src/config/constants.js` |
+| Portfolio projects | `/admin` on the website |
+| Services | `client/src/data/services.js` |
+| FAQ | `client/src/data/faqs.js` |
+| Menu and footer links | `client/src/data/navigation.js` |
+| Page text | `client/src/pages/` |
 
-### 3. Run development
+## Managing projects
 
-From the project root:
+Sign in at `/admin` to add, edit and delete projects and their images. Changes are live immediately on the portfolio page, under the matching service and in the home page's latest projects. Photos are resized in the browser before upload. `sitemap.xml` picks up new projects at the next build.
 
-```bash
-npm run dev
-```
+Until Firebase is set up, the site shows the starter projects in `client/src/data/projects.js`.
 
-- Frontend: http://localhost:5173  
-- Backend: http://localhost:5000  
+### Set up Firebase (once)
 
-The Vite dev server proxies `/api` to the backend.
+Use the business owner's Google account so the owner controls the data.
 
-### 4. Build for production
+1. Create a project at <https://console.firebase.google.com>.
+2. **Firestore Database**: create a database in production mode.
+3. **Storage**: click Get started. Firebase requires the pay-as-you-go Blaze plan for Storage; check current free allowances and set a budget alert.
+4. **Authentication**: enable the Email/Password provider, then under Users add the owner's email and a strong password. Copy the new user's UID.
+5. **Firestore Database > Data**: start a collection named `admins` and add a document whose **Document ID is that UID**. Any field will do, for example `role: "owner"`.
+6. **Project settings > General > Your apps**: add a Web app and copy its values into the `VITE_FIREBASE_*` settings below.
+7. Publish the access rules from this folder. Accept the prompt that lets Storage rules read Firestore.
 
-```bash
-npm run build
-```
+   ```bash
+   npx firebase-tools login
+   npx firebase-tools deploy --only firestore:rules,storage --project YOUR_PROJECT_ID
+   ```
 
-This builds the client into `client/dist`. To run the backend and serve the built client:
+8. Rebuild and deploy the site, open `/admin`, sign in and choose **Add starter projects** or add your own.
 
-```bash
-cd server
-# Set NODE_ENV=production and ensure .env is set
-npm start
-```
+Do step 8 straight after deploying: once Firebase is configured, the portfolio is empty until projects are added.
 
-In production, set `CLIENT_URL` in `server/.env` to your frontend URL (e.g. `https://yourdomain.com`) for CORS.
+To add another administrator, repeat steps 4 and 5. To remove one, delete their `admins` document. An account without that document cannot change anything.
 
-### 5. Environment variables
+### Test locally without a real Firebase project
 
-**Server (`server/.env`):**
+Needs Java. Run `npx firebase-tools emulators:start --project demo-sm`, and set `VITE_FIREBASE_EMULATORS=true`, `VITE_FIREBASE_API_KEY=demo`, `VITE_FIREBASE_PROJECT_ID=demo-sm` and `VITE_FIREBASE_STORAGE_BUCKET=demo-sm.appspot.com` in `client/.env.local`. Never set `VITE_FIREBASE_EMULATORS` on the live site.
 
-- `PORT` – default 5000  
-- `CLIENT_URL` – frontend origin for CORS  
-- `NODE_ENV` – development / production  
-- `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` – Firebase Admin  
-- `ADMIN_EMAIL`, `ADMIN_PASSWORD` – admin login  
-- `OPENAI_API_KEY` – optional, for chatbot  
+## Settings
 
-**Client:**  
-- `VITE_API_URL` – optional; default is `/api` (relative, works with proxy or same host).
+Copy `client/.env.example` to `client/.env`, or set the same variables in the hosting dashboard, then rebuild.
 
-## Features
+| Variable | Purpose |
+|---|---|
+| `VITE_SITE_URL` | Site address for `sitemap.xml` (on Vercel, defaults to the production address) |
+| `VITE_FORM_ENDPOINT` | Form service that emails enquiries and accepts uploads |
+| `VITE_GA_ID` | Google Analytics 4 |
+| `VITE_GOOGLE_SITE_VERIFICATION` | Google Search Console |
+| `VITE_FIREBASE_*` | `/admin` login, projects and images (see above) |
+| `VITE_API_URL` | Optional backend for blog posts and the chat assistant |
 
-- **Home:** Hero, intro, services highlight, why choose us, counters, CTA, WhatsApp button  
-- **About:** Company intro, mission/vision, engineer qualification, background  
-- **Services:** House planning & design, cost estimation, structural/approval drawings, material details  
-- **Projects:** Gallery with filters (all/completed/upcoming/residential/commercial), before-after and upcoming sections  
-- **Blog:** List and single post by slug  
-- **Contact:** Form (saved to Firestore), map placeholder, phone/email/WhatsApp  
-- **Legal:** Privacy Policy, Terms & Conditions, Cookie Policy  
-- **WhatsApp** floating button  
-- **AI Chatbot** (if `OPENAI_API_KEY` is set)  
-- **Admin dashboard:** Login, view contact messages, add/edit/delete projects and blog posts, upload images  
+Without `VITE_FORM_ENDPOINT`, the enquiry forms open WhatsApp with the details filled in, and visitors attach files in the chat.
 
-## Deployment
-
-- **Frontend:** Build with `npm run build` and deploy `client/dist` to Vercel, Netlify, or any static host. Set `VITE_API_URL` to your backend URL (e.g. `https://api.yourdomain.com`).
-- **Backend:** Deploy the `server` folder to a Node host (Railway, Render, Fly.io, etc.). Set all `server/.env` variables and ensure `uploads` is writable (or use cloud storage for images).
-- **Firebase:** Use the same project and service account keys in production; restrict Firestore rules and keep `.env` secrets out of the repo.
-
-## Default admin
-
-After copying `.env.example` to `.env`, the first login uses the email and password you set in `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Change these in production.
-
----
-
-**SM Engineering & Construction**  
-No.89, Badulla, Gamewela Passara, Passara, 90500  
-+94 774 222 353 | smengconstruction@gmail.com
+Blog posts (`GET /blog`, `GET /blog/slug/:slug`) and chat (`POST /chat`) need a backend. Until one exists, the blog shows an empty message and the chat replies with contact details.
